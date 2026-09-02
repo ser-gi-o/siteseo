@@ -2,7 +2,6 @@
     "name": "srg/siteseo",
     "description": "Manage On-Site SEO and social media tags in your database not your code.",
     "type": "library",
-    "version": "1.0.0",
     "license": "MIT",
     "keywords": [
         "srg",
