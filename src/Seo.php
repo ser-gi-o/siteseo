@@ -280,11 +280,9 @@ class Seo
      * Fills seo tags to be rendered with Tag data. Falls back field-by-field to the site-wide
      * master record (Tag::MASTER_PAGE) for any value not set on the page's own tag.
      *
-     * @param  null  $siteName
-     *
      * @throws \Exception
      */
-    public function fill($pageIdentifier, $siteName)
+    public function fill($pageIdentifier)
     {
         $tag = (new Tag)->findByPage($pageIdentifier);
         $master = (new Tag)->findMaster();
@@ -297,7 +295,8 @@ class Seo
 
         $title = $this->firstAvailable($tag?->title, $master?->title);
         $description = $this->firstAvailable($tag?->description, $master?->description);
-        $canonical = $tag?->canonical;
+        $canonical = $tag?->canonical ?? url()->current();
+        $siteName = $this->firstAvailable($this?->siteName, config('app.name', ''));
 
         $this->title($title);
         $this->description($description);
@@ -340,10 +339,9 @@ class Seo
      */
     public static function fillAndRender($siteName = null)
     {
-        $siteName = $siteName ?? config('app.name', '');
-
         $seo = new self;
-        $seo->fill(Route::currentRouteName(), $siteName);
+        $seo->siteName($siteName);
+        $seo->fill(Route::currentRouteName());
 
         // safety net: if neither a page tag nor the master record exists (e.g. it was deleted),
         // fill() leaves the title unset — fall back to the site name so <title> is never empty.
