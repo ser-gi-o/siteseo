@@ -1,11 +1,13 @@
+<img width="2024" height="600" alt="SiteSeo-Github-Banner" src="https://github.com/user-attachments/assets/ad69233a-0d5e-4f30-a2b7-8fdafa2ee508" />
+
 # SiteSeo
 
 SiteSeo enables your Laravel app to store SEO and social media meta tag data in the database
-instead of your code. Moving marketing data out of your code base and into your database where it
-is easily modified.
+instead of your code. 
 
 SiteSeo creates tag records identified by page route name, and renders tags in your
-views' head section. It ships with a self-contained admin UI for managing tags without touching code.
+views' head section. It ships with a self-contained admin UI for managing tags 
+and uploading images.
 
 ## Installation
 
@@ -27,7 +29,11 @@ See [Configuration](#configuration) below for details.
 ## Help Support
 If you find this package useful help support my projects:
 
+<img width="396" height="99" alt="kisReviews-Github" src="https://github.com/user-attachments/assets/c0e82dce-105e-4f1e-9308-161c4444d35e" />
+
 [kisReviews.com](https://kisreviews.com)
+
+<img width="396" height="99" alt="StockNotes-Github" src="https://github.com/user-attachments/assets/766cac5a-9180-4fa0-bcc5-f4580bc6b6cd" />
 
 [StockNotes.app](https://stocknotes.app)
 
@@ -39,9 +45,8 @@ are registered by `SiteSeoServiceProvider` behind the `web`, `auth` middleware, 
 middleware (`EnsureSiteSeoAdmin`) that restricts access to the emails configured in `admin_emails`
 (see below).
 
-Feature/OG/Twitter images are managed exclusively through file upload in this UI — there is no
-manual URL field. Uploaded files are stored on the `public` disk under `storage/app/public/siteseo/`
-and the resulting public URL is saved on the tag.
+Feature/OG/Twitter images are managed exclusively through file upload in this UI. Uploaded files are stored on the `public` disk under `storage/app/public/siteseo/`
+and public URL is saved in the tag record.
 
 ## Configuration
 
