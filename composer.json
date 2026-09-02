@@ -2,6 +2,7 @@
     "name": "srg/siteseo",
     "description": "Database admin SEO and social media meta tag management for Laravel.",
     "type": "library",
+    "version": "1.0.0",
     "license": "MIT",
     "keywords": [
         "srg",

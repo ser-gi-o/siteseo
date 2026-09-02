@@ -9,7 +9,7 @@
     <div class="max-w-6xl mx-auto px-6 py-10">
         <div class="mb-6">
             <h1 class="text-2xl font-bold tracking-tight mt-2">SiteSeo Tags</h1>
-            <p class="text-sm text-gray-600 mt-1">Manage per-page SEO and social meta tags.</p>
+            <p class="text-sm text-gray-600 mt-1">Manage on-site SEO and social meta tags.</p>
             <p class="text-sm text-gray-600 mt-2">
                 The system is based on fallback logic so any public page will have at least the _default tags.
                 The system will first look for a tag value on for the page and if blank it will fallback to the _default tag value.
@@ -63,8 +63,8 @@
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="bg-gray-50 border-b border-gray-200 text-xs text-gray-600 uppercase tracking-wide">
-                            <th class="px-4 py-3 text-left font-medium">Page</th>
                             <th class="px-4 py-3 text-left font-medium">Feature Image</th>
+                            <th class="px-4 py-3 text-left font-medium">Page</th>
                             <th class="px-4 py-3 text-left font-medium">Title</th>
                             <th class="px-4 py-3 text-left font-medium">Description</th>
                             <th class="px-4 py-3"></th>
@@ -75,16 +75,16 @@
                             <tr class="hover:bg-gray-50 transition-colors cursor-pointer"
                                 onclick="window.location = '{{ route('siteseo.edit', $tag) }}'">
                                 <td class="px-4 py-3 align-top">
-                                    <span class="font-medium">{{ $tag->page }}</span>
-                                    @if ($tag->page === \Srg\SiteSeo\Tag::MASTER_PAGE)
-                                        <span class="inline-block ml-2 px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700">Site Default</span>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-3 align-top">
                                     @if ($tag->feature_image)
                                         <img src="{{ $tag->feature_image }}" alt="" class="h-12 w-26 object-cover rounded-lg border border-gray-200">
                                     @else
                                         <div class="h-12 w-20 rounded-lg border border-dashed border-gray-200 bg-gray-50"></div>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3 align-top">
+                                    <span class="font-medium">{{ $tag->page }}</span>
+                                    @if ($tag->page === \Srg\SiteSeo\Tag::MASTER_PAGE)
+                                        <span class="inline-block ml-2 px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700">Site Default</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 align-top text-gray-700">{{ $tag->title ?: '—' }}</td>

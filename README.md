@@ -24,6 +24,14 @@ SITESEO_ADMIN_EMAILS=you@example.com
 
 See [Configuration](#configuration) below for details.
 
+## Help Support
+If you find this package useful help support my projects:
+
+[kisReviews.com](https://kisreviews.com)
+
+[StockNotes.app](https://stocknotes.app)
+
+
 ## Admin UI
 
 Once installed, tag records can be managed at `/siteseo` (index, create, edit, delete). The routes
