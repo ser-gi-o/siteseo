@@ -1,6 +1,6 @@
 {
     "name": "srg/siteseo",
-    "description": "Database admin SEO and social media meta tag management for Laravel.",
+    "description": "Manage On-Site SEO and social media tags in your database not your code.",
     "type": "library",
     "version": "1.0.0",
     "license": "MIT",
